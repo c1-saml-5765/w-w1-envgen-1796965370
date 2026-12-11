@@ -1,0 +1,67 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+
+export function ModeToggle() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const initializeTheme = () => {
+      const savedTheme = localStorage.getItem('theme');
+      const shouldBeDark = savedTheme ? savedTheme === 'dark' : true;
+
+      setIsDark(shouldBeDark);
+
+      if (shouldBeDark) {
+        document.documentElement.classList.add('dark');
+        if (!savedTheme) localStorage.setItem('theme', 'dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+        if (!savedTheme) localStorage.setItem('theme', 'light');
+      }
+    };
+
+    initializeTheme();
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'theme') {
+        const newIsDark = e.newValue === 'dark';
+        setIsDark(newIsDark);
+        if (newIsDark) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  const toggleTheme = () => {
+    const newTheme = !isDark;
+    setIsDark(newTheme);
+
+    if (newTheme) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
+
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={toggleTheme}
+      aria-label="Toggle theme">
+      <Icon icon={isDark ? 'light_mode' : 'dark_mode'} size="sm" />
+    </Button>
+  );
+}

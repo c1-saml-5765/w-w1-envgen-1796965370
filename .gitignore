@@ -1,0 +1,57 @@
+# ide
+.idea
+.vscode
+.claude
+.cursor
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# build output
+/dist/
+
+# production
+/build
+/public/r/
+/public/api/*.json
+/public/examples/*.json
+/public/assets/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env*.local
+
+# generated from figma.config.template.json + .env via npm run figma:config
+figma.config.json
+
+
+# typescript
+*.tsbuildinfo
+
+# cache
+.eslintcache
+.prettiercache
+.vite/
+
+
+.migration
+docs/migrations/
